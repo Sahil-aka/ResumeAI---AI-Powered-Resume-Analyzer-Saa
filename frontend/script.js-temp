@@ -1,0 +1,82 @@
+// ... existing code ...
+
+// Check auth on load logic in script.js to show/hide Upgrade button
+async function checkUserStatus() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    // We need to fetch user details to know if they are PRO
+    // For MVP, we'll just check if analysis says "Free limit reached" or similar, 
+    // OR we can make a /me endpoint. For now, let's assume everyone sees the button 
+    // unless the token payload says otherwise (if we added it there).
+    // Better: specific endpoint or included in login response. 
+    
+    // Simplification: Always show Upgrade button for now, logic below handles "already pro"
+    const btn = document.getElementById('upgrade-btn');
+    if (btn) btn.style.display = 'block';
+}
+
+async function buyPro() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+        // 1. Create Order
+        const orderRes = await fetch(`${API_URL}/create-order`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const orderData = await orderRes.json();
+
+        if (orderData.message) {
+            alert(orderData.message); // "Already Pro"
+            return;
+        }
+
+        if (!orderRes.ok) {
+            alert("Failed to create order");
+            return;
+        }
+
+        // 2. Open Razorpay
+        const options = {
+            "key": "rzp_test_YOUR_KEY_ID", // Replace with your Test Key ID
+            "amount": orderData.amount,
+            "currency": "INR",
+            "name": "ResumeAI Pro",
+            "description": "Unlimited Resume Scans",
+            "order_id": orderData.id, 
+            "handler": async function (response){
+                // 3. Verify Payment
+                const verifyRes = await fetch(`${API_URL}/verify-payment?razorpay_order_id=${response.razorpay_order_id}&razorpay_payment_id=${response.razorpay_payment_id}&razorpay_signature=${response.razorpay_signature}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                const verifyData = await verifyRes.json();
+                if (verifyRes.ok) {
+                    alert("Upgrade Successful! Welcome to Pro.");
+                    location.reload();
+                } else {
+                    alert("Payment Verification Failed");
+                }
+            },
+            "prefill": {
+                "name": "User", 
+                "email": document.getElementById('user-email').innerText
+            },
+            "theme": {
+                "color": "#3b82f6"
+            }
+        };
+        const rzp1 = new Razorpay(options);
+        rzp1.open();
+
+    } catch (err) {
+        console.error(err);
+        alert("Payment failed");
+    }
+}
+
+// Initialize
+checkUserStatus();

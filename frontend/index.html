@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - AI-Powered Resume Analyzer | Get Your ATS Score</title>
+    <meta name="description"
+        content="Upload your resume and get instant AI-powered ATS score, actionable feedback, and keyword suggestions to land your dream job.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="logo">ResumeAI</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#auth" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1><span class="gradient-text">Optimize Your Resume</span> with AI Intelligence</h1>
+                <p>
+                    Upload your resume and get instant ATS compatibility scores, AI-powered feedback,
+                    and actionable keyword suggestions — all in seconds.
+                </p>
+                <div class="hero-cta">
+                    <a href="#auth" class="btn btn-primary btn-lg">Analyze My Resume →</a>
+                    <a href="#features" class="btn btn-outline btn-lg">See How It Works</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="card stat-card">
+                        <div class="stat-value gradient-text">10K+</div>
+                        <div class="stat-label">Resumes Analyzed</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-value" style="color: var(--success);">95%</div>
+                        <div class="stat-label">Interview Rate</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-value" style="color: var(--warning);">Free</div>
+                        <div class="stat-label">To Start</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auth Card -->
+            <div class="card auth-card" id="auth">
+                <div id="login-form">
+                    <h2>Welcome Back</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="login-email" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Sign In</button>
+                    </form>
+                    <p class="auth-toggle">
+                        Don't have an account? <a href="#" onclick="toggleAuth()">Sign up</a>
+                    </p>
+                </div>
+
+                <div id="signup-form" class="hidden">
+                    <h2>Create Account</h2>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="signup-email" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="signup-password" required placeholder="Create a strong password">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Get Started Free</button>
+                    </form>
+                    <p class="auth-toggle">
+                        Already have an account? <a href="#" onclick="toggleAuth()">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="section-header">
+                <span class="section-label">Features</span>
+                <h2>Everything You Need to <span class="gradient-text">Land the Job</span></h2>
+                <p>Our AI analyzes your resume against industry standards and ATS requirements to give you the edge.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="card card-glow feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>ATS Score</h3>
+                    <p>Get a precise compatibility score showing how well your resume passes through Applicant Tracking
+                        Systems.</p>
+                </div>
+                <div class="card card-glow feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Feedback</h3>
+                    <p>Receive detailed strengths and weaknesses analysis powered by advanced AI to improve every
+                        section.</p>
+                </div>
+                <div class="card card-glow feature-card">
+                    <div class="feature-icon">🔑</div>
+                    <h3>Keyword Analysis</h3>
+                    <p>Discover missing industry keywords that ATS systems look for and boost your chances of getting
+                        shortlisted.</p>
+                </div>
+                <div class="card card-glow feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Smart Suggestions</h3>
+                    <p>Get actionable improvement tips tailored to your specific resume and career goals.</p>
+                </div>
+                <div class="card card-glow feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Scan History</h3>
+                    <p>Track your progress with a full history of past scans. Compare scores as you improve your resume.
+                    </p>
+                </div>
+                <div class="card card-glow feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Upload and get comprehensive feedback in under 30 seconds. No waiting, no manual reviews.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section" id="pricing">
+            <div class="section-header">
+                <span class="section-label">Pricing</span>
+                <h2>Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+                <p>Start free and upgrade when you're ready to unlock unlimited power.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="card pricing-card">
+                    <div class="pricing-name">Free</div>
+                    <div class="pricing-price">₹0 <span>/ forever</span></div>
+                    <div class="pricing-desc">Perfect for trying out ResumeAI</div>
+                    <ul class="pricing-features">
+                        <li>3 Resume Scans</li>
+                        <li>ATS Compatibility Score</li>
+                        <li>Strengths & Weaknesses</li>
+                        <li>Missing Keywords</li>
+                        <li class="disabled">Unlimited Scans</li>
+                        <li class="disabled">Scan History</li>
+                        <li class="disabled">Priority Support</li>
+                    </ul>
+                    <a href="#auth" class="btn btn-outline w-full">Get Started Free</a>
+                </div>
+
+                <div class="card pricing-card featured">
+                    <div class="pricing-name">Pro</div>
+                    <div class="pricing-price">₹199 <span>/ month</span></div>
+                    <div class="pricing-desc">For serious job seekers</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited Scans</li>
+                        <li>ATS Compatibility Score</li>
+                        <li>Strengths & Weaknesses</li>
+                        <li>Missing Keywords</li>
+                        <li>Full Scan History</li>
+                        <li>Smart Suggestions</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <a href="#auth" class="btn btn-primary w-full">Upgrade to Pro</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 0.5rem;">ResumeAI</div>
+                    <p class="footer-text">AI-Powered Resume Analysis for Modern Job Seekers</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="mailto:support@resumeai.com">Contact</a>
+                </div>
+            </div>
+            <div class="text-center mt-6">
+                <p class="footer-text">© 2026 ResumeAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
